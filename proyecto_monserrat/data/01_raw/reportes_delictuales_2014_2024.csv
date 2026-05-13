@@ -1,0 +1,45 @@
+fecha,tipo_delito,monto_estimado_usd,capa_institucional,descripcion
+2014-03-31,Tráfico,3918343,Retail,Flujo irregular detectado.
+2014-06-30,Contrabando,2820502,Retail,Transmutación de activos.
+2014-09-30,Lavado,3283097,Servicios,Infiltración logística.
+2014-12-31,Contrabando,4160670,Banca,Estratificación financiera.
+2015-03-31,Tráfico,716161,Banca,Flujo irregular detectado.
+2015-06-30,Robo,1524177,Banca,Transmutación de activos.
+2015-09-30,Robo,4053233,Retail,Infiltración logística.
+2015-12-31,Tráfico,3210974,Inmobiliaria,Estratificación financiera.
+2016-03-31,Robo,1816139,Inmobiliaria,Flujo irregular detectado.
+2016-06-30,Robo,452708,Banca,Transmutación de activos.
+2016-09-30,Tráfico,3819432,Banca,Infiltración logística.
+2016-12-31,Contrabando,4776788,Servicios,Estratificación financiera.
+2017-03-31,Contrabando,3564847,Banca,Flujo irregular detectado.
+2017-06-30,Lavado,3842470,Banca,Transmutación de activos.
+2017-09-30,Robo,3818372,Retail,Infiltración logística.
+2017-12-31,Contrabando,4119456,Banca,Estratificación financiera.
+2018-03-31,Robo,1415282,Inmobiliaria,Flujo irregular detectado.
+2018-06-30,Lavado,1979658,Servicios,Transmutación de activos.
+2018-09-30,Tráfico,3169944,Servicios,Infiltración logística.
+2018-12-31,Contrabando,476664,Inmobiliaria,Estratificación financiera.
+2019-03-31,Robo,1847420,Servicios,Flujo irregular detectado.
+2019-06-30,Contrabando,4832330,Retail,Transmutación de activos.
+2019-09-30,Tráfico,419225,Banca,Infiltración logística.
+2019-12-31,Tráfico,105838,Banca,Estratificación financiera.
+2020-03-31,Lavado,1672068,Banca,Flujo irregular detectado.
+2020-06-30,Lavado,4885782,Retail,Transmutación de activos.
+2020-09-30,Tráfico,3131576,Banca,Infiltración logística.
+2020-12-31,Lavado,3834825,Servicios,Estratificación financiera.
+2021-03-31,Robo,3819098,Inmobiliaria,Flujo irregular detectado.
+2021-06-30,Lavado,2045327,Inmobiliaria,Transmutación de activos.
+2021-09-30,Tráfico,4281018,Inmobiliaria,Infiltración logística.
+2021-12-31,Lavado,1304271,Servicios,Estratificación financiera.
+2022-03-31,Robo,3428967,Retail,Flujo irregular detectado.
+2022-06-30,Robo,803772,Servicios,Transmutación de activos.
+2022-09-30,Contrabando,2079931,Inmobiliaria,Infiltración logística.
+2022-12-31,Contrabando,573980,Servicios,Estratificación financiera.
+2023-03-31,Tráfico,4323919,Retail,Flujo irregular detectado.
+2023-06-30,Robo,4576285,Inmobiliaria,Transmutación de activos.
+2023-09-30,Robo,1906846,Inmobiliaria,Infiltración logística.
+2023-12-31,Tráfico,1502041,Retail,Estratificación financiera.
+2024-03-31,Contrabando,4448637,Inmobiliaria,Flujo irregular detectado.
+2024-06-30,Lavado,2004898,Banca,Transmutación de activos.
+2024-09-30,Robo,1279205,Servicios,Infiltración logística.
+2024-12-31,Robo,532192,Banca,Estratificación financiera.

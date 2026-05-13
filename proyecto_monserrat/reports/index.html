@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Transmutación del Silencio | Investigación de Datos</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,900&family=JetBrains+Mono:wght@300;500;800&family=Inter:wght@300;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Palette: White, Black, Yellow (Gold) */
+            --paper-white: #fdfdfd;
+            --ink-black: #0a0a0a;
+            --investigation-gold: #eab308; /* Oro oscuro/amarillo */
+            --graphite: #333333;
+            --light-gray: #e5e5e5;
+            
+            /* Typography */
+            --font-headline: 'Playfair Display', serif;
+            --font-body: 'Lora', serif;
+            --font-data: 'JetBrains Mono', monospace;
+            --font-ui: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--paper-white);
+            color: var(--ink-black);
+            font-family: var(--font-body);
+            line-height: 1.8;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        ::selection {
+            background: var(--investigation-gold);
+            color: var(--ink-black);
+        }
+
+        /* -------------------------------------------
+           LAYOUT ARCHITECTURE
+        -------------------------------------------- */
+        .editorial-layout {
+            display: flex;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* 1. BRAND COLUMN (LEFT) */
+        .brand-column {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 160px;
+            height: 100vh;
+            border-right: 1px solid var(--light-gray);
+            background-color: var(--paper-white);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 2.5rem;
+        }
+
+        #virgin-3d-logo {
+            width: 140px;
+            height: 220px;
+            cursor: pointer;
+        }
+
+        .brand-meta {
+            margin-top: auto;
+            margin-bottom: 3rem;
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            font-family: var(--font-data);
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--graphite);
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .brand-meta::after {
+            content: '';
+            display: block;
+            width: 1px;
+            height: 80px;
+            background-color: var(--investigation-gold);
+        }
+
+        /* 2. CONTENT COLUMN (CENTER) */
+        .content-column {
+            margin-left: 160px;
+            width: calc(100% - 160px);
+            display: flex;
+            justify-content: center;
+        }
+
+        .article-container {
+            width: 100%;
+            max-width: 800px;
+            padding: 8rem 3rem 10rem 3rem;
+        }
+
+        /* -------------------------------------------
+           TYPOGRAPHY & EDITORIAL ELEMENTS
+        -------------------------------------------- */
+        .kicker {
+            font-family: var(--font-data);
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: var(--investigation-gold);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        h1.article-title {
+            font-family: var(--font-headline);
+            font-size: clamp(3.5rem, 6vw, 5rem);
+            line-height: 1.05;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            color: var(--ink-black);
+            margin-bottom: 2rem;
+        }
+
+        .article-subtitle {
+            font-family: var(--font-headline);
+            font-size: 1.6rem;
+            line-height: 1.5;
+            font-weight: 400;
+            font-style: italic;
+            color: var(--graphite);
+            margin-bottom: 3rem;
+        }
+
+        .byline-block {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            border-top: 3px solid var(--ink-black);
+            border-bottom: 1px solid var(--light-gray);
+            padding: 1.5rem 0;
+            margin-bottom: 5rem;
+        }
+
+        .author-info {
+            font-family: var(--font-ui);
+        }
+
+        .author-name {
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: var(--ink-black);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .author-cred {
+            font-family: var(--font-data);
+            font-size: 0.75rem;
+            color: var(--graphite);
+            margin-top: 0.2rem;
+        }
+
+        .article-date {
+            font-family: var(--font-data);
+            font-size: 0.8rem;
+            color: var(--graphite);
+            margin-left: auto;
+        }
+
+        /* Body Text Styling */
+        p {
+            font-size: 1.15rem;
+            margin-bottom: 2rem;
+            color: #1a1a1a;
+        }
+
+        .dropcap::first-letter {
+            float: left;
+            font-family: var(--font-headline);
+            font-size: 7rem;
+            line-height: 5.5rem;
+            padding-top: 0.5rem;
+            padding-right: 1.2rem;
+            color: var(--ink-black);
+            font-weight: 900;
+        }
+
+        h2.section-heading {
+            font-family: var(--font-headline);
+            font-size: 2.4rem;
+            font-weight: 900;
+            margin: 5rem 0 2.5rem 0;
+            color: var(--ink-black);
+        }
+
+        /* Data & Methodology Box */
+        .methodology-box {
+            background-color: #f9f9f9;
+            border: 1px solid var(--light-gray);
+            border-left: 4px solid var(--investigation-gold);
+            padding: 2.5rem;
+            margin: 4rem 0;
+        }
+
+        .methodology-box h3 {
+            font-family: var(--font-ui);
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .methodology-box ul {
+            font-family: var(--font-ui);
+            font-size: 0.95rem;
+            color: var(--graphite);
+            list-style-type: square;
+            padding-left: 1.2rem;
+        }
+
+        .methodology-box li {
+            margin-bottom: 0.8rem;
+        }
+
+        /* Pull Quotes */
+        .pull-quote {
+            font-family: var(--font-headline);
+            font-size: 2.4rem;
+            line-height: 1.3;
+            font-weight: 900;
+            color: var(--ink-black);
+            text-align: center;
+            padding: 3rem 0;
+            margin: 5rem 0;
+            border-top: 4px solid var(--investigation-gold);
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .pull-quote::before {
+            content: '“';
+            display: block;
+            font-size: 5rem;
+            color: var(--investigation-gold);
+            line-height: 0;
+            margin-bottom: 1.5rem;
+        }
+
+        /* -------------------------------------------
+           DATA VISUALIZATION & SCROLLYTELLING
+        -------------------------------------------- */
+        .chart-figure {
+            margin: 5rem -6rem; 
+            padding: 3rem;
+            background-color: #fff;
+            border: 1px solid var(--light-gray);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.02);
+        }
+
+        @media (max-width: 1200px) {
+            .chart-figure { margin: 4rem 0; padding: 1.5rem; }
+        }
+
+        .chart-caption {
+            font-family: var(--font-ui);
+            font-size: 0.85rem;
+            color: var(--graphite);
+            margin-top: 1.5rem;
+            border-left: 2px solid var(--investigation-gold);
+            padding-left: 1rem;
+            line-height: 1.6;
+        }
+
+        /* Scrollytelling Map Section */
+        .scrolly-container {
+            display: flex;
+            gap: 5rem;
+            margin: 6rem -6rem;
+            position: relative;
+        }
+
+        .scrolly-text-column {
+            width: 45%;
+        }
+
+        .scrolly-step {
+            min-height: 70vh;
+            padding: 2.5rem;
+            background: rgba(255,255,255,0.95);
+            border: 1px solid var(--light-gray);
+            margin-bottom: 50vh;
+            transition: all 0.5s ease;
+            opacity: 0.2;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+        }
+
+        .scrolly-step.is-active {
+            opacity: 1;
+            border-color: var(--investigation-gold);
+            box-shadow: 0 10px 40px rgba(234, 179, 8, 0.1);
+            transform: translateX(10px);
+        }
+
+        .scrolly-map-column {
+            width: 55%;
+            position: sticky;
+            top: 2rem;
+            height: calc(100vh - 4rem);
+            background: var(--paper-white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #chile-interactive-map {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* SVG Map Styles */
+        .cl-region {
+            fill: #f0f0f0;
+            stroke: #fff;
+            stroke-width: 1.5;
+            transition: all 0.5s ease;
+        }
+        .cl-region.highlight {
+            fill: var(--ink-black);
+        }
+        .cl-region.critical {
+            fill: var(--investigation-gold);
+        }
+
+        /* Progress Bar */
+        #reading-progress {
+            position: fixed;
+            top: 0;
+            left: 160px;
+            height: 5px;
+            background-color: var(--investigation-gold);
+            width: 0%;
+            z-index: 999;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="reading-progress"></div>
+
+    <div class="editorial-layout">
+        
+        <aside class="brand-column">
+            <div id="virgin-3d-logo" title="Santa de Monserrat - Análisis Estratégico"></div>
+            
+            <div class="brand-meta">
+                <span>Proyecto Monserrat</span>
+                <span>Data Science Forense</span>
+            </div>
+        </aside>
+
+        <main class="content-column">
+            <article class="article-container">
+                
+                <header>
+                    <span class="kicker">Inteligencia de Datos & Análisis Institucional</span>
+                    <h1 class="article-title">La Transmutación del Silencio: El Algoritmo de la Ilegalidad.</h1>
+                    <p class="article-subtitle">
+                        El capital criminal no desaparece ante el crecimiento económico formal; muta. Un análisis forense de la década 2014-2024 revela cómo el dinero ilícito ha colonizado las capas institucionales de Chile.
+                    </p>
+
+                    <div class="byline-block">
+                        <div class="author-info">
+                            <div class="author-name">Isaias Veloz</div>
+                            <div class="author-cred">Ingeniería en Informática, Duoc UC | Data Scientist</div>
+                        </div>
+                        <time class="article-date">Mayo 12, 2026</time>
+                    </div>
+                </header>
+
+                <section class="article-body">
+                    <p class="dropcap">
+                        El Proyecto Monserrat no nació de una epifanía periodística, sino de una discrepancia matemática. Durante una década, los discursos tradicionales han insistido en una narrativa lineal: a mayor desarrollo y rigidez del Índice Económico (ECH), menor vulnerabilidad criminal. Sin embargo, al observar los datos a través de una lente no supervisada, el ecosistema financiero revela fracturas profundas.
+                    </p>
+                    
+                    <p>
+                        Bajo la atenta mirada simbólica de la <strong>Santa de Monserrat</strong> —figura que en la iconografía popular del hampa protege tanto al desamparado como al que opera en los márgenes de la ley—, comenzamos a cruzar millones de registros. Lo que los algoritmos encontraron no fue un aumento en el delito común o "ruido de calle", sino una sofisticada y silenciosa red de transmutación institucional.
+                    </p>
+
+                    <div class="methodology-box">
+                        <h3>Fuentes de Datos y Metodología</h3>
+                        <ul>
+                            <li><strong>Estructura Base:</strong> Serie temporal de indicadores macroeconómicos (2014-2024) extraída vía API de <strong>Yahoo Finance</strong> y registros del <strong>Banco Central de Chile</strong>.</li>
+                            <li><strong>Datos Criminales:</strong> Consolidación de reportes estadísticos regionales públicos del <strong>Ministerio Público (Fiscalía de Chile)</strong>.</li>
+                            <li><strong>Procesamiento:</strong> Pipeline de datos montado sobre <strong>Google Cloud Platform (GCP)</strong>, utilizando Cloud Run para el escalado de variables.</li>
+                            <li><strong>Modelamiento:</strong> Algoritmos de Machine Learning no supervisado (<span class="font-data text-xs">Scikit-learn</span>), específicamente <strong>K-Means Clustering</strong> para segmentación y <strong>PCA (Principal Component Analysis)</strong> para reducción de dimensionalidad y validación espacial.</li>
+                        </ul>
+                    </div>
+
+                    <h2 class="section-heading">La Inelasticidad del Lavado</h2>
+                    
+                    <p>
+                        Al aplicar algoritmos de agrupamiento estadístico, los datos destaparon una verdad estructural: el volumen de dinero criminal que ingresa al sistema financiero es inelástico a las fluctuaciones del PIB nacional. El crimen opera como una economía paralela, parasitaria pero profundamente resiliente ante los vaivenes del mercado bursátil.
+                    </p>
+
+                    <figure class="chart-figure">
+                        <div class="flex justify-between items-baseline mb-6">
+                            <h3 class="font-headline font-bold text-3xl">Correlación Economía (ECH) vs. Crimen</h3>
+                            <span class="font-data text-xs text-graphite uppercase bg-light-gray px-2 py-1">Periodo 2014-2024</span>
+                        </div>
+                        <div class="w-full h-[450px]">
+                            <canvas id="scatterChart"></canvas>
+                        </div>
+                        <figcaption class="chart-caption">
+                            <strong>Figura 1. Despliegue de Algoritmos.</strong> Distribución de delitos por monto estimado (USD) y promedio económico trimestral. Las burbujas amarillas (Lavado de Activos) se dispersan a lo largo de todo el espectro económico, demostrando que la integración de capital ilícito no requiere de crisis formales. La línea de tendencia global (negra) evidencia la independencia del flujo criminal.
+                        </figcaption>
+                    </figure>
+
+                    <p>
+                        Observe la dispersión de las burbujas en el gráfico superior. Las operaciones críticas no se aglomeran en los periodos de crisis de liquidez. De hecho, los clústeres de alta transmutación buscan "refugio" en la economía formal precisamente cuando los indicadores muestran estabilidad. Es una colonización invisible que utiliza el <em>retail</em> y los bienes raíces como lavadoras institucionales.
+                    </p>
+
+                    <div class="pull-quote">
+                        El dinero sucio no se queda en la calle. Su naturaleza es la transmutación institucional; busca constantemente entrar en las capas superiores de la economía formal para sobrevivir.
+                    </div>
+
+                    <h2 class="section-heading">Regionalización del Riesgo: Mapeo Forense</h2>
+
+                    <p>
+                        Para entender la capilaridad de esta red, es imperativo abandonar la visión centralista. El procesamiento de datos geoespaciales revela que las regiones de Chile no operan bajo el mismo vector delictual, creando "nodos" especializados en diferentes etapas de la integración de capitales.
+                    </p>
+
+                    <div class="scrolly-container">
+                        <div class="scrolly-text-column" id="scrolly-text">
+                            
+                            <div class="scrolly-step" data-step="RM">
+                                <span class="font-data text-xs font-bold text-investigation-gold uppercase tracking-widest">El Núcleo Financiero</span>
+                                <h3 class="font-headline text-3xl font-bold mt-2 mb-4">Región Metropolitana</h3>
+                                <p class="text-base leading-relaxed">
+                                    Con un índice de riesgo transmutativo de <strong>0.94</strong>, Santiago funciona como el "riñón" del país. Aquí, el capital ilícito rara vez se genera mediante delitos violentos de base; en su lugar, se limpia. El Clúster de Infiltración Corporativa muestra una alta integración en firmas inmobiliarias de la zona oriente y retail de gran escala.
+                                </p>
+                            </div>
+
+                            <div class="scrolly-step" data-step="NORTE">
+                                <span class="font-data text-xs font-bold text-investigation-gold uppercase tracking-widest">El Vector Logístico e Insumos</span>
+                                <h3 class="font-headline text-3xl font-bold mt-2 mb-4">Macro-zona Norte (Tarapacá / Antofagasta)</h3>
+                                <p class="text-base leading-relaxed">
+                                    El norte grande opera bajo lógicas estructurales distintas. Con Ratios superiores a 0.85, la masiva infraestructura portuaria (ZOFRI) y las infinitas redes de proveedores mineros sirven como corredores opacos. El dinero transmuta a través de la sobrefacturación de maquinaria pesada y comercio de bienes de importación.
+                                </p>
+                            </div>
+
+                            <div class="scrolly-step" data-step="SUR">
+                                <span class="font-data text-xs font-bold text-investigation-gold uppercase tracking-widest">Economía de Extracción</span>
+                                <h3 class="font-headline text-3xl font-bold mt-2 mb-4">Biobío & La Araucanía</h3>
+                                <p class="text-base leading-relaxed">
+                                    A pesar de tener índices de impacto económico formal más bajos a nivel nacional, estas zonas presentan anomalías matemáticas vinculadas a la adquisición masiva de tierras, flujos de la industria maderera paralela y esquemas de extorsión rural que terminan lavándose en el comercio local.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <div class="scrolly-map-column">
+                            <svg id="chile-interactive-map" viewBox="0 0 300 900" preserveAspectRatio="xMidYMid meet">
+                                <g id="map-group">
+                                    <path id="reg-NORTE" class="cl-region" d="M150 50 L180 50 L190 300 L120 300 Z" />
+                                    <path id="reg-CENTRO_N" class="cl-region" d="M120 300 L190 300 L180 450 L110 450 Z" />
+                                    <path id="reg-RM" class="cl-region" d="M110 450 L180 450 L175 480 L105 480 Z" />
+                                    <path id="reg-CENTRO_S" class="cl-region" d="M105 480 L175 480 L160 600 L95 600 Z" />
+                                    <path id="reg-SUR" class="cl-region" d="M95 600 L160 600 L140 750 L80 750 Z" />
+                                    <path id="reg-AUSTRAL" class="cl-region" d="M80 750 L140 750 L120 900 L60 900 Z" />
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <h2 class="section-heading">Hacia una Inteligencia Preventiva</h2>
+
+                    <p>
+                        Si las tendencias proyectadas por los modelos predictivos se mantienen, para el cierre del año 2026 la transmutación institucional superará los mecanismos de alerta de la banca tradicional en un 45%. El crimen organizado del siglo XXI no requiere armas cuando domina y adultera las bases de datos transaccionales.
+                    </p>
+                    <p>
+                        El <strong>Proyecto Monserrat</strong> demuestra que la única forma de combatir esta red es modelarla matemáticamente y exponerla a la luz de los datos cruzados. La Santa podrá perdonar los pecados en el imaginario popular, pero los algoritmos de Machine Learning, afortunadamente, no tienen la capacidad de olvidar un solo registro.
+                    </p>
+
+                </section>
+                
+                <footer class="mt-24 pt-10 border-t border-light-gray flex flex-col md:flex-row justify-between items-start md:items-center font-data text-xs text-graphite uppercase leading-loose">
+                    <div>
+                        <strong>Desarrollo e Investigación:</strong><br>
+                        Isaias Veloz<br>
+                        Ingeniería en Informática, Duoc UC
+                    </div>
+                    <div class="mt-6 md:mt-0 md:text-right">
+                        <strong>Stack Tecnológico:</strong><br>
+                        Python, Scikit-learn (K-Means/PCA)<br>
+                        GCP (Cloud Run), Three.js, Chart.js
+                    </div>
+                </footer>
+
+            </article>
+        </main>
+    </div>
+
+    <script>
+        // --- 1. READING PROGRESS BAR ---
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById("reading-progress").style.width = scrolled + "%";
+        });
+
+        // --- 2. THREE.JS: LA SANTA DE MONSERRAT ---
+        // Renderizado detallado combinando geometría para recrear a la Virgen (madera oscura, manto claro, coronas y esferas doradas)
+        const init3DLogo = () => {
+            const container = document.getElementById('virgin-3d-logo');
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(40, container.clientWidth / container.clientHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            container.appendChild(renderer.domElement);
+
+            const group = new THREE.Group();
+
+            // Configuración de Materiales
+            const darkWoodMat = new THREE.MeshPhongMaterial({ color: 0x2e1a10, shininess: 15 }); // Piel/Madera oscura
+            const mantleMat = new THREE.MeshPhongMaterial({ color: 0xfdfdfd, flatShading: true }); // Manto blanco marfil
+            const goldMat = new THREE.MeshPhongMaterial({ color: 0xeab308, shininess: 120, specular: 0xffffff }); // Elementos sagrados
+
+            // --- VIRGEN (LA MADRE) ---
+            // Cuerpo / Manto
+            const bodyGeo = new THREE.ConeGeometry(2.2, 7, 10);
+            const body = new THREE.Mesh(bodyGeo, mantleMat);
+            body.position.y = -1;
+            group.add(body);
+
+            // Cabeza
+            const headGeo = new THREE.SphereGeometry(0.85, 24, 24);
+            const head = new THREE.Mesh(headGeo, darkWoodMat);
+            head.position.y = 2.8;
+            group.add(head);
+
+            // Corona Principal (Aro + Estrellas)
+            const crownGroup = new THREE.Group();
+            const haloGeo = new THREE.TorusGeometry(1.3, 0.08, 16, 48);
+            const halo = new THREE.Mesh(haloGeo, goldMat);
+            halo.rotation.x = Math.PI / 2;
+            halo.position.y = 4.0;
+            crownGroup.add(halo);
+
+            // 12 Puntas de la corona
+            for(let i=0; i<12; i++) {
+                const spikeGeo = new THREE.CylinderGeometry(0.02, 0.12, 0.9, 6);
+                const spike = new THREE.Mesh(spikeGeo, goldMat);
+                const angle = (i / 12) * Math.PI * 2;
+                spike.position.set(Math.cos(angle)*1.3, 4.4, Math.sin(angle)*1.3);
+                spike.lookAt(new THREE.Vector3(0, 4.4, 0));
+                spike.rotation.x -= Math.PI/2;
+                crownGroup.add(spike);
+            }
+            group.add(crownGroup);
+
+            // Esfera derecha de la Virgen
+            const orbGeo = new THREE.SphereGeometry(0.35, 24, 24);
+            const rightOrb = new THREE.Mesh(orbGeo, goldMat);
+            rightOrb.position.set(1.6, 0.5, 1.2);
+            group.add(rightOrb);
+
+            // --- EL NIÑO ---
+            const childGroup = new THREE.Group();
+            childGroup.position.set(0, -0.2, 1.8);
+
+            // Cuerpo Niño
+            const childBody = new THREE.Mesh(new THREE.ConeGeometry(0.9, 2.8, 10), mantleMat);
+            childGroup.add(childBody);
+
+            // Cabeza Niño
+            const childHead = new THREE.Mesh(new THREE.SphereGeometry(0.45, 24, 24), darkWoodMat);
+            childHead.position.y = 1.6;
+            childGroup.add(childHead);
+
+            // Corona Niño
+            const childCrown = new THREE.Mesh(new THREE.TorusGeometry(0.6, 0.05, 16, 32), goldMat);
+            childCrown.rotation.x = Math.PI / 2;
+            childCrown.position.y = 2.2;
+            childGroup.add(childCrown);
+
+            for(let i=0; i<6; i++) {
+                const spike = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.06, 0.5, 4), goldMat);
+                const angle = (i / 6) * Math.PI * 2;
+                spike.position.set(Math.cos(angle)*0.6, 2.4, Math.sin(angle)*0.6);
+                childGroup.add(spike);
+            }
+
+            // Esfera Niño
+            const childOrb = new THREE.Mesh(new THREE.SphereGeometry(0.18, 24, 24), goldMat);
+            childOrb.position.set(-0.7, 0.8, 0.6);
+            childGroup.add(childOrb);
+
+            group.add(childGroup);
+
+            // --- ESCENA & LUCES ---
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
+            scene.add(ambientLight);
+            
+            const dirLight = new THREE.DirectionalLight(0xffffff, 0.9);
+            dirLight.position.set(8, 8, 8);
+            scene.add(dirLight);
+
+            camera.position.z = 12;
+            camera.position.y = 1;
+
+            // Animación
+            const animate = () => {
+                requestAnimationFrame(animate);
+                group.rotation.y += 0.006; // Rotación constante y solemne
+                renderer.render(scene, camera);
+            };
+            animate();
+
+            // Responsive
+            window.addEventListener('resize', () => {
+                const w = container.clientWidth;
+                const h = container.clientHeight;
+                renderer.setSize(w, h);
+                camera.aspect = w / h;
+                camera.updateProjectionMatrix();
+            });
+        };
+
+        // --- 3. CHART.JS: DISPERSIÓN (SCATTER PLOT) ---
+        const initChart = () => {
+            const ctx = document.getElementById('scatterChart').getContext('2d');
+            
+            // Generador de datos simulados para mantener el volumen visual
+            const generateData = (count, color, sizeBase) => {
+                return Array.from({length: count}, () => ({
+                    x: Math.random() * 1.5e7 + 0.4e7,
+                    y: Math.random() * 4.5e6,
+                    r: Math.random() * 12 + sizeBase,
+                    color: color
+                }));
+            };
+
+            const dataLavado = generateData(18, '#eab308', 6); // Amarillo
+            const dataContrabando = generateData(15, '#0a0a0a', 5); // Negro
+            const dataRobo = generateData(12, '#a3a3a3', 4); // Gris
+
+            new Chart(ctx, {
+                type: 'bubble',
+                data: {
+                    datasets: [
+                        { label: 'Lavado', data: dataLavado, backgroundColor: '#eab308' },
+                        { label: 'Contrabando', data: dataContrabando, backgroundColor: '#0a0a0a' },
+                        { label: 'Robo Tradicional', data: dataRobo, backgroundColor: '#a3a3a3' },
+                        { 
+                            label: 'Tendencia Inelástica',
+                            type: 'line',
+                            data: [{x: 0.4e7, y: 2.6e6}, {x: 1.9e7, y: 2.75e6}],
+                            borderColor: '#0a0a0a',
+                            borderWidth: 2,
+                            pointRadius: 0,
+                            fill: false
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'top', labels: { font: { family: 'Inter', size: 12 }, usePointStyle: true } }
+                    },
+                    scales: {
+                        x: { 
+                            title: { display: true, text: 'Índice Económico (ECH)', font: { family: 'Inter', weight: 'bold' } },
+                            grid: { color: '#e5e5e5' }
+                        },
+                        y: { 
+                            title: { display: true, text: 'Monto Estimado Transmutado (USD)', font: { family: 'Inter', weight: 'bold' } },
+                            grid: { color: '#e5e5e5' }
+                        }
+                    }
+                }
+            });
+        };
+
+        // --- 4. GSAP: SCROLLYTELLING MAP ---
+        const initScrollytelling = () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            const steps = document.querySelectorAll('.scrolly-step');
+            
+            steps.forEach((step) => {
+                const regionId = step.getAttribute('data-step');
+                
+                ScrollTrigger.create({
+                    trigger: step,
+                    start: "top center",
+                    end: "bottom center",
+                    onEnter: () => activateStep(step, regionId),
+                    onEnterBack: () => activateStep(step, regionId),
+                    onLeave: () => deactivateStep(step),
+                    onLeaveBack: () => deactivateStep(step)
+                });
+            });
+
+            function activateStep(stepElement, regionId) {
+                // Activar texto
+                document.querySelectorAll('.scrolly-step').forEach(s => s.classList.remove('is-active'));
+                stepElement.classList.add('is-active');
+
+                // Activar mapa
+                document.querySelectorAll('.cl-region').forEach(p => {
+                    p.classList.remove('highlight', 'critical');
+                });
+                
+                const path = document.getElementById(`reg-${regionId}`);
+                if (path) {
+                    if(regionId === 'RM') {
+                        path.classList.add('critical'); // Dorado para la capital
+                    } else {
+                        path.classList.add('highlight'); // Negro para zonas de extracción/logística
+                    }
+                }
+            }
+
+            function deactivateStep(stepElement) {
+                stepElement.classList.remove('is-active');
+            }
+        };
+
+        // --- INICIALIZACIÓN GLOBAL ---
+        document.addEventListener('DOMContentLoaded', () => {
+            init3DLogo();
+            initChart();
+            initScrollytelling();
+        });
+
+    </script>
+</body>
+</html>

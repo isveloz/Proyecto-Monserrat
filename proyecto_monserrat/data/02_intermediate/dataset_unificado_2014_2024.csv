@@ -1,0 +1,45 @@
+fecha,tipo_delito,monto_estimado_usd,capa_institucional,descripcion,indice_economico_avg,ratio_impacto
+2014-03-31,Tráfico,3918343,Retail,Flujo irregular detectado.,5199466.666666667,0.75
+2014-06-30,Contrabando,2820502,Retail,Transmutación de activos.,3789866.6666666665,0.74
+2014-09-30,Lavado,3283097,Servicios,Infiltración logística.,5578700.0,0.59
+2014-12-31,Contrabando,4160670,Banca,Estratificación financiera.,6261233.333333333,0.66
+2015-03-31,Tráfico,716161,Banca,Flujo irregular detectado.,4369300.0,0.16
+2015-06-30,Robo,1524177,Banca,Transmutación de activos.,6562933.333333333,0.23
+2015-09-30,Robo,4053233,Retail,Infiltración logística.,6200833.333333333,0.65
+2015-12-31,Tráfico,3210974,Inmobiliaria,Estratificación financiera.,6251833.333333333,0.51
+2016-03-31,Robo,1816139,Inmobiliaria,Flujo irregular detectado.,6778300.0,0.27
+2016-06-30,Robo,452708,Banca,Transmutación de activos.,7762100.0,0.06
+2016-09-30,Tráfico,3819432,Banca,Infiltración logística.,6875733.333333333,0.56
+2016-12-31,Contrabando,4776788,Servicios,Estratificación financiera.,8154633.333333333,0.59
+2017-03-31,Contrabando,3564847,Banca,Flujo irregular detectado.,6760366.666666667,0.53
+2017-06-30,Lavado,3842470,Banca,Transmutación de activos.,8326666.666666667,0.46
+2017-09-30,Robo,3818372,Retail,Infiltración logística.,7276600.0,0.52
+2017-12-31,Contrabando,4119456,Banca,Estratificación financiera.,9113133.333333334,0.45
+2018-03-31,Robo,1415282,Inmobiliaria,Flujo irregular detectado.,8468633.333333334,0.17
+2018-06-30,Lavado,1979658,Servicios,Transmutación de activos.,8347800.0,0.24
+2018-09-30,Tráfico,3169944,Servicios,Infiltración logística.,8533066.666666666,0.37
+2018-12-31,Contrabando,476664,Inmobiliaria,Estratificación financiera.,9078533.333333334,0.05
+2019-03-31,Robo,1847420,Servicios,Flujo irregular detectado.,9698966.666666666,0.19
+2019-06-30,Contrabando,4832330,Retail,Transmutación de activos.,8194600.0,0.59
+2019-09-30,Tráfico,419225,Banca,Infiltración logística.,5997466.666666667,0.07
+2019-12-31,Tráfico,105838,Banca,Estratificación financiera.,12006466.666666666,0.01
+2020-03-31,Lavado,1672068,Banca,Flujo irregular detectado.,12633366.666666666,0.13
+2020-06-30,Lavado,4885782,Retail,Transmutación de activos.,8757366.666666666,0.56
+2020-09-30,Tráfico,3131576,Banca,Infiltración logística.,7903533.333333333,0.4
+2020-12-31,Lavado,3834825,Servicios,Estratificación financiera.,10278466.666666666,0.37
+2021-03-31,Robo,3819098,Inmobiliaria,Flujo irregular detectado.,9001033.333333334,0.42
+2021-06-30,Lavado,2045327,Inmobiliaria,Transmutación de activos.,10582666.666666666,0.19
+2021-09-30,Tráfico,4281018,Inmobiliaria,Infiltración logística.,7429733.333333333,0.58
+2021-12-31,Lavado,1304271,Servicios,Estratificación financiera.,16500600.0,0.08
+2022-03-31,Robo,3428967,Retail,Flujo irregular detectado.,13434833.333333334,0.26
+2022-06-30,Robo,803772,Servicios,Transmutación de activos.,9957066.666666666,0.08
+2022-09-30,Contrabando,2079931,Inmobiliaria,Infiltración logística.,16020233.333333334,0.13
+2022-12-31,Contrabando,573980,Servicios,Estratificación financiera.,7966366.666666667,0.07
+2023-03-31,Tráfico,4323919,Retail,Flujo irregular detectado.,19126333.333333332,0.23
+2023-06-30,Robo,4576285,Inmobiliaria,Transmutación de activos.,14589066.666666666,0.31
+2023-09-30,Robo,1906846,Inmobiliaria,Infiltración logística.,15173933.333333334,0.13
+2023-12-31,Tráfico,1502041,Retail,Estratificación financiera.,9522133.333333334,0.16
+2024-03-31,Contrabando,4448637,Inmobiliaria,Flujo irregular detectado.,6250733.333333333,0.71
+2024-06-30,Lavado,2004898,Banca,Transmutación de activos.,6008800.0,0.33
+2024-09-30,Robo,1279205,Servicios,Infiltración logística.,4292233.333333333,0.3
+2024-12-31,Robo,532192,Banca,Estratificación financiera.,5365033.333333333,0.1

@@ -1,0 +1,18 @@
+proyecto_monserrat/
+├── config/                  # Archivos YAML de configuración (hiperparámetros, rutas AWS, etc)
+├── data/
+│   ├── 01_raw/              # Datos inmutables (ej. reportes del Banco Central, índices OCDE)
+│   ├── 02_intermediate/     # Limpieza inicial y normalización
+│   ├── 03_primary/          # Tablas procesadas para modelos de ML
+│   ├── 04_feature/          # Almacén de características (Feature Store)
+│   └── 05_model_output/     # Resultados de inferencia y predicciones
+├── src/
+│   ├── agents/              # Lógica de agentes LLM especializados (Economista, Criminólogo)
+│   ├── pipelines/           # Orquestación de flujos (Ingestión -> Limpieza -> Inferencia)
+│   ├── embeddings/          # Generación de vectores para búsqueda semántica (RAG)
+│   └── analytics/           # Análisis multivariante y correlaciones estadísticas
+├── notebooks/               # EDA (Exploratory Data Analysis) y prototipado de prompts
+├── tests/                   # Pruebas unitarias para validación de datos (Great Expectations)
+├── .env                     # Variables de entorno (API Keys de OpenAI/VertexAI)
+├── docker-compose.yml       # Entorno de desarrollo aislado
+└── pyproject.toml           # Gestión de dependencias con Poetry o Pipenv
