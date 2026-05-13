@@ -2,42 +2,70 @@ import os
 from playwright.sync_api import sync_playwright
 
 def generar_reporte_pdf():
-    # El archivo HTML debe estar en la misma carpeta que este script (reports/)
     html_file = "index.html"
     
-    # Detectar la ruta al Escritorio de forma dinámica
-    # Basado en tu sistema, la ruta es C:\Users\veloz\OneDrive\Desktop
+    # Detección de la ruta del Escritorio
     user_profile = os.path.expanduser("~")
     desktop_path = os.path.join(user_profile, "OneDrive", "Desktop")
     
-    # Si por algún motivo cambias de PC o dejas de usar OneDrive, esto lo respalda:
     if not os.path.exists(desktop_path):
         desktop_path = os.path.join(user_profile, "Desktop")
         
     pdf_output_path = os.path.join(desktop_path, "Reporte_Monserrat_Final.pdf")
     
-    # Obtener la ruta absoluta del HTML para el navegador
     ruta_absoluta_html = os.path.abspath(html_file).replace('\\', '/')
     file_url = f"file:///{ruta_absoluta_html}"
     
     print("Iniciando motor de renderizado (Chromium)...")
     
     with sync_playwright() as p:
-        # Lanzamos el navegador
         browser = p.chromium.launch(headless=True)
         page = browser.new_page()
         
-        print(f"Cargando visualizaciones 3D y Gráficos...")
+        print("Cargando HTML y aplicando estilos estáticos a color para PDF...")
         
-        # Cargamos el archivo y esperamos a que el JavaScript termine de ejecutarse
         page.goto(file_url, wait_until="networkidle")
         
-        # Damos un segundo extra para que Three.js y Chart.js terminen de renderizar
-        page.wait_for_timeout(2000)
+        # INYECCIÓN DE CSS PARA PDF
+        # Esto anula el GSAP, hace los textos legibles y colorea el mapa estáticamente
+        css_impresion = """
+        /* Ocultar barra de progreso de lectura */
+        #reading-progress { display: none !important; }
         
-        print(f"Capturando PDF en el Escritorio...")
+        /* Forzar visibilidad y formato del Scrollytelling */
+        .scrolly-step { 
+            opacity: 1 !important; 
+            transform: none !important;
+            margin-bottom: 2rem !important; /* Elimina el margen gigante de scroll */
+            min-height: auto !important;
+            box-shadow: none !important;
+            border-color: #e5e5e5 !important;
+        }
         
-        # Generamos el PDF
+        /* Pintar el Mapa de Chile estáticamente con la paleta de colores */
+        #reg-RM { fill: #d4af37 !important; } /* RM en Oro (Crítico) */
+        #reg-NORTE, #reg-CENTRO_N, #reg-CENTRO_S, #reg-SUR, #reg-AUSTRAL { 
+            fill: #050505 !important; /* Resto en Negro */
+        }
+        
+        /* Ajustar la estructura de las columnas para que quepan en papel A4 */
+        .scrolly-container {
+            display: flex !important;
+            align-items: flex-start !important;
+            margin: 2rem 0 !important;
+        }
+        .scrolly-map-column {
+            position: static !important;
+            height: 600px !important;
+        }
+        """
+        page.add_style_tag(content=css_impresion)
+        
+        # Esperamos 3 segundos para que Three.js y Chart.js rendericen completamente
+        page.wait_for_timeout(3000)
+        
+        print("Capturando PDF a todo color en el Escritorio...")
+        
         page.pdf(
             path=pdf_output_path,
             format="A4",
@@ -46,7 +74,7 @@ def generar_reporte_pdf():
         )
         
         browser.close()
-        print(f"Éxito. El reporte está en tu escritorio: {pdf_output_path}")
+        print(f"Exito. El reporte estatico y a color esta en tu escritorio: {pdf_output_path}")
 
 if __name__ == "__main__":
     generar_reporte_pdf()
